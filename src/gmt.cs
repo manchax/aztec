@@ -163,13 +163,15 @@ namespace MayaCalendar
     {
         static void Main()
         {
+            // Ejemplo: Conversión de la fecha de ayer a Maya
             var fechaX = DateTime.Now.Date.AddDays(-1);
             var ayer = MayaConverter.GregorianToMaya(fechaX.Year,
                 fechaX.Month, fechaX.Day);
-            Console.WriteLine($"{DateTime.Now:d} -> {ayer}");
+            Console.WriteLine($"{fechaX:d} -> {ayer}");
 
             // Ejemplo 1: Fin del 13 B'ak'tun según GMT (21 de diciembre de 2012)
-            var fecha1 = MayaConverter.GregorianToMaya(2012, 12, 21);
+            var fecha1 = MayaConverter.GregorianToMaya(
+                year: 2012, month: 12, day: 21);
             Console.WriteLine($"21/12/2012 -> {fecha1}");
             // Salida esperada: 13.0.0.0.0 | 4 Ajaw | 3 K'ank'in
 
